@@ -15,6 +15,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 @SerialClass
 public class IngredientConfig extends BaseConfig {
@@ -27,8 +28,8 @@ public class IngredientConfig extends BaseConfig {
 	@ConfigCollect(CollectType.COLLECT)
 	public ArrayList<IngredientEntry> entries = new ArrayList<>();
 
-	private final HashMap<Item, IngredientEntry> cache = new HashMap<>();
-	private final HashSet<Item> empty = new HashSet<>();
+	private final Map<Item, IngredientEntry> cache = new ConcurrentHashMap<>();
+	private final Set<Item> empty = ConcurrentHashMap.newKeySet();
 	private final ItemStack[][] byType = new ItemStack[FoodType.values().length][];
 
 	@Nullable
